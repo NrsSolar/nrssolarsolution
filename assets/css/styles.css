@@ -1,0 +1,324 @@
+/* ==========================================================================
+   NRS Solar Solution - Custom Styles
+   Modern corporate solar standard: flat cards, subtle borders (#E2E8F0),
+   high readability, sentence case typography.
+   ========================================================================== */
+
+:root {
+  --navy: #0F2942;
+  --navy-dark: #0A1D30;
+  --navy-light: #1A3B5C;
+  --amber: #F59E0B;
+  --amber-hover: #D97706;
+  --emerald: #10B981;
+  --emerald-hover: #059669;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --border: #E2E8F0;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--surface);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Ensure subtle border and soft hover shadow on cards */
+.solar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.solar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -10px rgba(15, 41, 66, 0.12);
+  border-color: #CBD5E1;
+}
+
+/* Sticky navbar shadow on scroll */
+#siteHeader.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px -8px rgba(15, 41, 66, 0.12);
+  border-bottom-color: #E2E8F0;
+}
+
+/* Active nav link underline indicator */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--amber);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(
+    105deg,
+    rgba(10, 29, 48, 0.93) 0%,
+    rgba(15, 41, 66, 0.84) 52%,
+    rgba(15, 41, 66, 0.56) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 29, 48, 0.90) 0%,
+      rgba(15, 41, 66, 0.84) 60%,
+      rgba(15, 41, 66, 0.80) 100%
+    );
+  }
+}
+
+/* Subtle dot pattern for calculator banner */
+.navy-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom Range Slider for Solar Calculator */
+input[type="range"].solar-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #334E68;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].solar-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].solar-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #34D399;
+}
+
+input[type="range"].solar-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.15);
+}
+
+input[type="range"].solar-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+}
+
+input[type="range"].solar-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4);
+}
+
+/* Product image frame - crisp white, never crops product */
+.product-img-stage {
+  background: #FFFFFF;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.product-img-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.solar-card:hover .product-img-stage img {
+  transform: scale(1.04);
+}
+
+/* Filter tab active state */
+.filter-tab {
+  transition: all 0.18s ease;
+}
+
+.filter-tab.is-active {
+  background-color: var(--navy) !important;
+  color: #FFFFFF !important;
+  border-color: var(--navy) !important;
+}
+
+/* Variant pill selector on combo product cards */
+.variant-pill {
+  transition: all 0.15s ease;
+}
+
+.variant-pill.is-active {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+}
+
+/* Slide-over Inquiry Drawer */
+.drawer-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-panel.is-open {
+  transform: translateX(0);
+}
+
+/* Centered Service Detail Modal */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.modal-backdrop.is-open .modal-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Floating Assistant Widget */
+#assistantPanel {
+  transform-origin: bottom right;
+  transform: translateY(12px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+#assistantPanel.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.assistant-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.assistant-messages::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+.assistant-messages::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+/* Mobile drawer */
+#mobileMenu {
+  transition: max-height 0.26s ease, opacity 0.22s ease;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+#mobileMenu.is-open {
+  max-height: 460px;
+  opacity: 1;
+}
+
+/* Toast notification */
+#toast {
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+#toast.is-open {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Subtle pulse ring on assistant button */
+@keyframes softPulse {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.35), 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.35), 0 0 0 10px rgba(245, 158, 11, 0);
+  }
+}
+
+.assistant-fab-pulse {
+  animation: softPulse 2.8s ease-in-out infinite;
+}
+
+/* Clean focus rings */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
